@@ -64,10 +64,10 @@
   },
   "events": [
     {
-      "event_id": "SEN-IND-SYL",
-      "event_name": "Individual — Syllabus Yoga",
+      "event_id": "IND-ART",
+      "event_name": "Individual — Artistic Yoga",
       "category": "Individual",
-      "discipline": "Syllabus Yoga",
+      "discipline": "Artistic Yoga",
       "selectable": true,
       "participant_rule": {
         "participants": "One person",
@@ -75,23 +75,7 @@
       }
     },
     {
-      "event_id": "SEN-IND-CHAMP",
-      "event_name": "Individual — Champion of Champions (Syllabus Yoga)",
-      "category": "Individual",
-      "discipline": "Champion of Champions",
-      "selectable": true,
-      "eligibility_condition": {
-        "requires_event_id_selected": "SEN-IND-SYL",
-        "description": "Champion of Champions can be selected only when Syllabus Yoga is also selected."
-      },
-      "competition_format": "Five asanas will be revealed on the spot.",
-      "participant_rule": {
-        "participants": "One person",
-        "gender": "Male or female"
-      }
-    },
-    {
-      "event_id": "SEN-PAIR-ART",
+      "event_id": "PAIR-ART",
       "event_name": "Pair — Artistic Yoga",
       "category": "Pair",
       "discipline": "Artistic Yoga",
@@ -102,7 +86,7 @@
       "partner_details_required": true
     },
     {
-      "event_id": "SEN-PAIR-RHY",
+      "event_id": "PAIR-RHY",
       "event_name": "Pair — Rhythmic Yoga",
       "category": "Pair",
       "discipline": "Rhythmic Yoga",
@@ -113,7 +97,7 @@
       "partner_details_required": true
     },
     {
-      "event_id": "SEN-GRP-ART",
+      "event_id": "GRP-ART",
       "event_name": "Group — Artistic Yoga",
       "category": "Group",
       "discipline": "Artistic Yoga",
@@ -127,7 +111,7 @@
       "partner_details_required": true
     },
     {
-      "event_id": "SEN-GRP-RHY",
+      "event_id": "GRP-RHY",
       "event_name": "Group — Rhythmic Yoga",
       "category": "Group",
       "discipline": "Rhythmic Yoga",
@@ -140,7 +124,7 @@
       "partner_details_required": true
     },
     {
-      "event_id": "SEN-GRP-CULT",
+      "event_id": "GRP-CULT",
       "event_name": "Group — Cultural Dance Yoga",
       "category": "Group",
       "discipline": "Cultural Dance Yoga",
@@ -152,6 +136,44 @@
         "time_limit_seconds": 150
       },
       "partner_details_required": true
+    },
+    {
+      "event_id": "IND-SYL",
+      "event_name": "Individual — Syllabus Yoga",
+      "category": "Individual",
+      "discipline": "Syllabus Yoga",
+      "selectable": true,
+      "participant_rule": {
+        "participants": "One person",
+        "gender": "Male or female"
+      }
+    },
+    {
+      "event_id": "IND-CHAMP",
+      "event_name": "Individual — Champion of Champions (Syllabus Yoga)",
+      "category": "Individual",
+      "discipline": "Champion of Champions",
+      "selectable": true,
+      "eligibility_condition": {
+        "requires_event_id_selected": "IND-SYL",
+        "description": "Champion of Champions can be selected only when Syllabus Yoga is also selected."
+      },
+      "competition_format": "Five asanas will be revealed on the spot.",
+      "participant_rule": {
+        "participants": "One person",
+        "gender": "Male or female"
+      }
+    },
+    {
+      "event_id": "IND-EASY",
+      "event_name": "Individual — Easy Entry",
+      "category": "Individual",
+      "discipline": "Easy Entry",
+      "selectable": true,
+      "participant_rule": {
+        "participants": "One person",
+        "gender": "Male or female"
+      }
     }
   ]
 }
