@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#164e63">
+  <title>Global School of Yoga | Course Details</title>
+  <style>
+    :root {
+      --primary: #164e63;
+      --accent: #0f766e;
+      --ink: #18323b;
+      --muted: #5d7077;
+      --surface: #ffffff;
+      --page: #f2f7f7;
+      --line: #dce8e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.6;
+    }
+    header {
+      color: white;
+      text-align: center;
+      padding: 42px 18px 34px;
+      background: linear-gradient(135deg, #164e63, #0f766e);
+    }
+    header h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 40px); }
+    header p { margin: 0; font-size: 15px; }
+    .branch-label { font-weight: bold; margin-right: 5px; }
+    main { width: min(100% - 28px, 1050px); margin: 28px auto 50px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+    nav a {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 24px;
+      color: var(--primary);
+      background: white;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    nav a:hover, nav a:focus { background: var(--primary); color: white; }
+    .course-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(18px, 4vw, 30px);
+      margin: 0 0 18px;
+      box-shadow: 0 4px 16px rgba(22, 78, 99, .05);
+      scroll-margin-top: 18px;
+    }
+    .course-section h2 {
+      color: var(--primary);
+      font-size: 22px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #d9eeee;
+    }
+    .student-login-wrap { text-align: center; margin: 18px 0; }
+    .student-login {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: underline;
+      font-size: 17px;
+      padding: 8px 14px;
+    }
+    .student-login:hover, .student-login:focus { color: var(--accent); }
+    .content-placeholder { color: var(--muted); }
+    .content-placeholder p { margin: 0; }
+    .fee-table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+    table { width: 100%; border-collapse: collapse; min-width: 420px; }
+    th, td { border: 1px solid var(--line); padding: 11px 12px; text-align: center; }
+    th { background: #eaf4f4; color: var(--primary); }
+    td:first-child, th:first-child { text-align: left; }
+    .payment-terms { padding-left: 22px; }
+    .tamil-note {
+      background: #f0f8f7;
+      border-left: 4px solid var(--accent);
+      padding: 13px 15px;
+      border-radius: 6px;
+      margin-top: 16px;
+    }
+    footer { text-align: center; color: var(--muted); padding: 10px 16px 28px; font-size: 13px; }
+    @media (max-width: 600px) {
+      header { padding: 32px 15px 27px; }
+      nav { gap: 7px; }
+      nav a { padding: 9px 12px; font-size: 13px; }
+      .course-section { border-radius: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Global School of Yoga</h1>
+    <p><span class="branch-label">Branches:</span> Anna Nagar, Purasaivakkam, Korattur &amp; Ambattur</p>
+  </header>
+
+  <main>
+    <nav aria-label="Course sections">
+      <a href="#yoga-studio">Yoga Studio (Offline)</a>
+      <a href="#online">Online</a>
+      <a href="#home-visit">Home Visit</a>
+      <a href="#teacher-training">Teacher Training</a>
+      <a href="#pregnancy-yoga">Pregnancy Yoga</a>
+    </nav>
+
+    <div class="student-login-wrap">
+      <a class="student-login" href="student_signup.html"><strong>Student Login</strong></a>
+    </div>
+
+    <section class="course-section" id="yoga-studio">
+      <h2>1. Yoga Studio (Offline)</h2>
+      <div class="content-placeholder">
+        <!-- Add your Yoga Studio (Offline) HTML content below this line. -->
+        <p><!-- Add course details, timings, fees, images or other HTML here. --></p>
+      </div>
+    </section>
+
+    <section class="course-section" id="online">
+      <h2>2. Online</h2>
+      <div class="content-placeholder">
+        <!-- Add your Online HTML content below this line. -->
+        <p><!-- Add course details, timings, fees, meeting links or other HTML here. --></p>
+      </div>
+    </section>
+
+    <section class="course-section" id="home-visit">
+      <h2>3. Home Visit</h2>
+      <h3>Yoga Home Visit – Monthly Fee Structure</h3>
+
+      <h4>Registration Fee</h4>
+      <div class="fee-table-wrap">
+        <table>
+          <thead><tr><th>Persons</th><th>Registration Fee</th></tr></thead>
+          <tbody>
+            <tr><td>1 Person</td><td>₹1,000</td></tr>
+            <tr><td>2 Persons</td><td>₹2,000</td></tr>
+            <tr><td>3 Persons</td><td>₹3,000</td></tr>
+            <tr><td>4 Persons</td><td>₹4,000</td></tr>
+            <tr><td>5 Persons</td><td>₹5,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Monthly Class Fees</h4>
+      <div class="fee-table-wrap">
+        <table>
+          <thead>
+            <tr><th>Persons</th><th>8 Classes</th><th>12 Classes</th><th>20 Classes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>₹4,800</td><td>₹7,200</td><td>₹12,000</td></tr>
+            <tr><td>2</td><td>₹6,400</td><td>₹9,600</td><td>₹16,000</td></tr>
+            <tr><td>3</td><td>₹6,400</td><td>₹9,600</td><td>₹16,000</td></tr>
+            <tr><td>4</td><td>₹6,400</td><td>₹9,600</td><td>₹16,000</td></tr>
+            <tr><td>5</td><td>₹8,000</td><td>₹12,000</td><td>₹20,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Payment Terms</h4>
+      <ul class="payment-terms">
+        <li>Registration Fee: ₹1,000 per person (one-time payment).</li>
+        <li>Monthly class fees must be paid in advance.</li>
+        <li>Packages: 8, 12 or 20 classes per month.</li>
+      </ul>
+      <div class="tamil-note">
+        <strong>குறிப்பு:</strong> Registration Fee முதல் மாதத்தில் மட்டும். Monthly Class Fee ஒவ்வொரு மாதமும் தனியாகச் செலுத்த வேண்டும்.
+      </div>
+
+      <!-- Add any additional Home Visit HTML content below this line. -->
+    </section>
+
+    <div class="student-login-wrap">
+      <a class="student-login" href="student_signup.html"><strong>Student Login</strong></a>
+    </div>
+
+    <section class="course-section" id="teacher-training">
+      <h2>4. Teacher Training</h2>
+      <div class="content-placeholder">
+        <!-- Add your Teacher Training HTML content below this line. -->
+        <p><!-- Add course details, eligibility, syllabus, fees or other HTML here. --></p>
+      </div>
+    </section>
+
+    <section class="course-section" id="pregnancy-yoga">
+      <h2>5. Pregnancy Yoga</h2>
+      <div class="content-placeholder">
+        <!-- Add your Pregnancy Yoga HTML content below this line. -->
+        <p><!-- Add course details, schedule, fees or other HTML here. --></p>
+      </div>
+    </section>
+    <div class="student-login-wrap">
+      <a class="student-login" href="student_signup.html"><strong>Student Login</strong></a>
+    </div>
+  </main>
+
+  <footer>© Global School of Yoga</footer>
+</body>
+</html>
