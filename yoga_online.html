@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global School of Yoga | Yoga Studio (Offline)</title>
+<style>
+:root{--green:#225b37;--green2:#34764a;--ink:#1f2933;--muted:#637083;--line:#dce5dd;--soft:#f3f8f3}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f1;color:var(--ink);font:16px/1.5 Arial,sans-serif}.wrap{max-width:850px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;box-shadow:0 8px 30px #193d2415;overflow:hidden}.hero{background:linear-gradient(120deg,var(--green),var(--green2));color:#fff;padding:26px 22px}.brand{font-size:14px;font-weight:700;letter-spacing:.3px;opacity:.92}.hero h1{font-size:clamp(24px,5vw,34px);margin:8px 0}.hero p{margin:0;color:#eff8ef}.body{padding:22px}.welcome{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:20px}.welcome h2{margin:0 0 5px;color:var(--green);font-size:21px}.welcome p{margin:0}.section{border:1px solid var(--line);border-radius:14px;padding:18px}.section h2{margin:0 0 8px;color:var(--green);font-size:19px}.hint{color:var(--muted);font-size:14px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:16px}.btn{display:inline-block;margin-top:16px;padding:11px 17px;background:var(--green);color:#fff;text-decoration:none;border-radius:9px;font-weight:700}@media(max-width:620px){.wrap{padding:8px}.body{padding:14px}.hero{padding:21px 16px}}
+</style></head><body><main class="wrap"><div class="card">
+<header class="hero"><div class="brand">GLOBAL SCHOOL OF YOGA</div><h1>Yoga Studio (Offline)</h1><p>Yoga Course</p></header>
+<div class="body"><section class="welcome"><h2 id="welcomeName">Welcome, Student</h2><p>Participant ID: <strong id="welcomeId">Not provided</strong></p></section>
+<section class="section"><h2>Yoga Studio (Offline)</h2><p class="hint">Welcome to Global School of Yoga. Course details, schedule, fees and enrolment information will be added to this page.</p></section>
+<a class="btn" href="profile_student.html">Back to Student Portfolio</a></div><footer class="footer">Global School of Yoga</footer></div></main>
+<script>const q=new URLSearchParams(location.search);document.getElementById('welcomeName').textContent='Welcome, '+(q.get('name')||'Student');document.getElementById('welcomeId').textContent=q.get('participantId')||'Not provided';</script>
+</body></html>
