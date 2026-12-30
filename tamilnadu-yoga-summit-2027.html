@@ -205,7 +205,7 @@
     .venue { grid-column: 1 / -1; min-height: auto; }
     .venue p { font-size: clamp(17px, 2.3vw, 22px); }
 
-    .scholar-panel {
+    .participant-panel {
       margin: 30px 0 0;
       padding: clamp(27px, 4vw, 42px);
       border: 2px solid #e6bd4e;
@@ -217,14 +217,14 @@
         linear-gradient(120deg, #270044, #68117d 55%, #2b004e);
       box-shadow: 0 15px 40px rgba(48,0,82,.2);
     }
-    .scholar-panel h2 { margin: 0 0 10px; color: #ffe47c; font-size: clamp(25px, 3vw, 34px); }
-    .scholar-panel p {
+    .participant-panel h2 { margin: 0 0 10px; color: #ffe47c; font-size: clamp(25px, 3vw, 34px); }
+    .participant-panel p {
       max-width: 690px;
       margin: 0 auto 22px;
       color: #f8eaff;
       font: 15px/1.7 Arial, sans-serif;
     }
-    .scholar-panel .login-btn { padding: 15px 30px; font-size: 15px; }
+    .participant-panel .login-btn { padding: 15px 30px; font-size: 15px; }
 
     .contact {
       margin: 30px 0 0;
@@ -275,7 +275,7 @@
       .detail { min-height: 130px; padding: 17px 10px; }
       .detail p { font-size: 16px; }
       .venue { grid-column: 1 / -1; }
-      .scholar-panel { border-radius: 18px; }
+      .participant-panel { border-radius: 18px; }
     }
     @media (max-width: 390px) {
       .brand small { max-width: 150px; }
@@ -283,6 +283,92 @@
       .details-grid { grid-template-columns: 1fr; }
       .venue { grid-column: auto; }
     }
+
+    .info-section {
+      margin-top: 26px;
+      padding: clamp(22px, 3.5vw, 36px);
+      border: 1px solid #e8d39e;
+      border-radius: 21px;
+      background: #fffdf8;
+      box-shadow: 0 10px 30px rgba(25,0,47,.08);
+    }
+    .info-section h2 {
+      margin: 0 0 16px;
+      color: var(--purple);
+      font-size: clamp(21px, 2.6vw, 29px);
+      line-height: 1.25;
+    }
+    .info-section h3 {
+      margin: 22px 0 9px;
+      color: #76145f;
+      font: 800 17px/1.35 Arial, sans-serif;
+    }
+    .info-section p, .info-section li {
+      color: #382344;
+      font: 15px/1.7 Arial, sans-serif;
+    }
+    .info-section ul, .info-section ol { padding-left: 23px; margin: 8px 0 14px; }
+    .info-section li { margin: 5px 0; }
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 8px;
+      font: 15px/1.5 Arial, sans-serif;
+    }
+    .fee-table th, .fee-table td {
+      padding: 13px 14px;
+      border: 1px solid #e7d7ae;
+      text-align: left;
+    }
+    .fee-table th { color: white; background: #5b0b75; }
+    .fee-table tr:nth-child(even) td { background: #fff7e6; }
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 13px;
+    }
+    .date-item {
+      padding: 16px;
+      border-radius: 13px;
+      background: #fff3d2;
+      border: 1px solid #ead39b;
+      text-align: center;
+      font: 14px/1.5 Arial, sans-serif;
+    }
+    .date-item strong { display: block; color: #68115d; margin-bottom: 5px; }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .workflow-card {
+      padding: 18px;
+      border: 1px solid #e8d39e;
+      border-radius: 15px;
+      background: #fff9ed;
+    }
+    .workflow-card h3 { margin-top: 0; }
+    .note {
+      padding: 13px 16px;
+      border-left: 4px solid #b47a00;
+      border-radius: 8px;
+      background: #fff4d5;
+    }
+    .organisers {
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(120deg, #270044, #68117d 55%, #2b004e);
+      border: 2px solid #e6bd4e;
+    }
+    .organisers h2, .organisers p { color: white; }
+    .organisers strong { color: #ffe477; }
+    .subline { color: #7a3c68 !important; font-weight: 700 !important; }
+    @media (max-width: 760px) {
+      .date-grid, .workflow-grid { grid-template-columns: 1fr; }
+      .fee-table th, .fee-table td { padding: 10px 8px; font-size: 13px; }
+    }
+
   </style>
 </head>
 <body>
@@ -292,7 +378,7 @@
         <span class="brand-mark" aria-hidden="true">ॐ</span>
         <span>GLOBAL SCHOOL OF YOGA<small>SPREADING YOGA ACROSS THE GLOBE</small></span>
       </div>
-      <a class="login-btn" href="#scholar-login" aria-label="Go to Scholar Login">♙ Scholar Login</a>
+      <a class="login-btn" href="#participant-login" aria-label="Go to Participant Login">♙ Participant Login</a>
     </div>
   </header>
 
@@ -306,7 +392,8 @@
         </div>
         <p class="hero-caption">
           A gathering to celebrate the knowledge and practice of Yoga through the
-          <strong>Tamil Nadu Yoga Summit 2027 – National Yoga Conference</strong>.
+          <strong>Tamil Nadu Yoga Summit 2027 – National Yoga Conference</strong>.<br />
+          Traditional Wisdom • Scientific Research • Academic Excellence • Global Well-being
         </p>
       </div>
     </section>
@@ -331,35 +418,250 @@
           <article class="detail venue">
             <span class="symbol" aria-hidden="true">📍</span>
             <h2>Venue</h2>
-            <p>Vethathri Maharishi College of Yoga</p>
+            <p>Vethathri Maharishi College of Yoga<br />
+              26, Second Seaward Road, Valmiki Nagar,<br />
+              Thiruvalluvar Nagar, Thiruvanmiyur,<br />
+              Chennai – 600041, Tamil Nadu.</p>
           </article>
         </div>
       </section>
 
-      <!-- Middle Scholar Login call-to-action -->
-      <section class="scholar-panel" id="scholar-login" aria-labelledby="scholar-heading">
-        <h2 id="scholar-heading">Scholar Login</h2>
+
+      <section class="info-section" aria-labelledby="fees-heading">
+        <h2 id="fees-heading">Registration Categories &amp; Fees</h2>
+        <p class="subline">First Time in Tamil Nadu · One State • One National Platform • One Vision for the Future of Yoga</p>
+        <table class="fee-table">
+          <thead><tr><th>Registration Category</th><th>Fee</th></tr></thead>
+          <tbody>
+            <tr><td>Paper Presentation</td><td><strong>₹1,499</strong></td></tr>
+            <tr><td>Poster Presentation</td><td><strong>₹799</strong></td></tr>
+            <tr><td>Visitors / Participants</td><td><strong>₹499</strong></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Online Registration:</strong> Use the official registration link / QR code. The registration link will be enabled here.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="dates-heading">
+        <h2 id="dates-heading">Important Dates</h2>
+        <div class="date-grid">
+          <div class="date-item"><strong>31 January 2027</strong>Last date for abstract, paper &amp; poster submission</div>
+          <div class="date-item"><strong>07 February 2027</strong>Last date for registration</div>
+          <div class="date-item"><strong>28 February 2027</strong>National Yoga Conference</div>
+        </div>
+        <p class="note"><strong>Common submission deadline: 31 January 2027.</strong> This deadline applies to all Paper and Poster Presentation abstracts and final submissions.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="paper-heading">
+        <h2 id="paper-heading">Paper Presentation Guidelines</h2>
+        <h3>1. Abstract Submission</h3>
+        <ul>
+          <li>250–300 words with 4–5 keywords.</li>
+          <li>Include research aim, methodology, findings and conclusion.</li>
+          <li>Mention author name, institution, email and mobile number.</li>
+          <li>Submit in PDF format (maximum 2 MB).</li>
+        </ul>
+        <h3>2. Full Paper Submission</h3>
+        <ul>
+          <li>Recommended length: 2,500–4,000 words.</li>
+          <li>Submit in MS Word format (.doc/.docx).</li>
+          <li>Font: Times New Roman, 12 pt.</li>
+          <li>Include references. Maximum file size as per the submission guideline: 5 MB.</li>
+        </ul>
+        <h3>3. Presentation Format</h3>
+        <ul>
+          <li>Papers can be presented orally or using PowerPoint slides.</li>
+          <li>PowerPoint format: .ppt/.pptx; maximum file size: 20 MB.</li>
+          <li>Presentations will be displayed on the projector.</li>
+          <li>Each presenter will get 8–10 minutes, followed by 2–3 minutes for questions.</li>
+        </ul>
+        <h3>Paper Presenter Registration Details</h3>
+        <p>Full Name, Date of Birth, Age, Educational Qualification (Diploma, UG, PG, M.Phil. or Ph.D.), Name of Institution / Organisation, Phone Number, Email ID, WhatsApp Number, Full Address and PIN Code.</p>
+        <p><strong>Document uploads:</strong> Abstract (maximum 2 MB; upload after paying the registration fee) and Full Manuscript (Word document; final submission deadline 31 January 2027). The registration details specify a manuscript upload limit of 20 MB, while the presentation guideline above specifies 5 MB; please confirm the intended portal limit before publishing the registration form.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="poster-heading">
+        <h2 id="poster-heading">Poster Presentation Guidelines</h2>
+        <h3>1. Abstract Submission</h3>
+        <ul>
+          <li>250–300 words with 4–5 keywords.</li>
+          <li>Include research title, author details and institution.</li>
+          <li>Submit in PDF format (maximum 2 MB).</li>
+          <li>Clearly mention “Poster Presentation”.</li>
+        </ul>
+        <h3>2. Poster Size &amp; Format</h3>
+        <ul>
+          <li>Size: A0 – 841 × 1189 mm; portrait (vertical) orientation.</li>
+          <li>Prepare as a single-page poster.</li>
+          <li>Design using PowerPoint and submit the final poster in PDF format.</li>
+          <li>Maximum PDF file size: 10 MB.</li>
+        </ul>
+        <h3>3. Poster Must Include</h3>
+        <ul>
+          <li>Research Title and Author Details</li>
+          <li>Introduction and Objectives</li>
+          <li>Research Methodology</li>
+          <li>Results and Findings</li>
+          <li>Discussion and Conclusion</li>
+          <li>References</li>
+        </ul>
+        <h3>4. Recommended Font Sizes</h3>
+        <ul>
+          <li>Main Title: 60–72 pt; Author Names: 32–36 pt</li>
+          <li>Section Headings: 32–40 pt; Main Text: 24–28 pt</li>
+          <li>References: 18–20 pt</li>
+        </ul>
+        <p>Use clear fonts, short points, charts and relevant images. Make sure the poster is easy to read.</p>
+        <h3>5. Poster Submission &amp; Presentation</h3>
+        <ul>
+          <li>Submit the final digital poster in PDF format.</li>
+          <li>Bring the same poster as a printed A0-size copy to the venue.</li>
+          <li>The Organising Committee will display the submitted digital poster on the projector screen.</li>
+          <li>Each presenter will get 3–5 minutes to explain the poster, followed by questions from the Evaluation Committee.</li>
+          <li>Presenters must attend their scheduled session.</li>
+        </ul>
+        <h3>6. Evaluation</h3>
+        <ul>
+          <li>Research Quality and Originality</li>
+          <li>Methodology and Findings</li>
+          <li>Poster Design and Presentation</li>
+          <li>Clarity of Explanation</li>
+        </ul>
+        <h3>Poster Presenter Registration Details</h3>
+        <p>Same personal and academic details as Paper Presentation: Full Name, Date of Birth, Age, Educational Qualification, Institution / Organisation, Phone Number, Email ID, WhatsApp Number, Full Address and PIN Code.</p>
+        <p><strong>Upload:</strong> Poster file in PDF format, maximum 10 MB.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="visitor-heading">
+        <h2 id="visitor-heading">Visitor Registration</h2>
+        <p><strong>Registration fee: ₹499</strong></p>
+        <p>Visitor registration details: Full Name, Date of Birth, Age, Phone Number, WhatsApp Number, Email ID, Full Address and PIN Code.</p>
+        <p>Visitors can attend the Tamil Nadu Yoga Summit and will receive a Participant Certificate.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">Registration &amp; Submission Workflow</h2>
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <h3>Paper Presentation</h3>
+            <ol>
+              <li>Participant registers for Paper Presentation and pays ₹1,499 through Razorpay.</li>
+              <li>Payment acknowledgement is sent by email and WhatsApp.</li>
+              <li>Participant submits the abstract.</li>
+              <li>The Panel reviews the abstract and may Accept, Request Changes with comments, or Reject with comments. If rejected, the participant submits a fresh abstract.</li>
+              <li>After abstract acceptance, the participant submits the final paper.</li>
+              <li>The Panel reviews the final paper and may Accept, Request Changes with comments, or Reject with comments. If rejected, the participant submits a fresh paper.</li>
+            </ol>
+          </article>
+          <article class="workflow-card">
+            <h3>Poster Presentation</h3>
+            <ol>
+              <li>Participant registers for Poster Presentation and pays ₹799 through Razorpay.</li>
+              <li>Payment acknowledgement is sent by email and WhatsApp.</li>
+              <li>Participant submits the poster presentation.</li>
+              <li>The Panel reviews the poster and may Accept, Request Changes with comments, or Reject with comments. If rejected, the participant submits a fresh poster.</li>
+            </ol>
+          </article>
+          <article class="workflow-card">
+            <h3>Visitors</h3>
+            <ol>
+              <li>Participant registers as a Visitor and pays ₹499 through Razorpay.</li>
+              <li>Payment acknowledgement is sent by email and WhatsApp.</li>
+              <li>The registered visitor can attend the Tamil Nadu Yoga Summit and will receive a Participant Certificate.</li>
+            </ol>
+          </article>
+        </div>
+        <p class="note"><strong>Email &amp; WhatsApp notifications:</strong> At each stage of the Paper and Poster review process, the participant will receive an email and WhatsApp notification, including review decisions and requests for changes.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="digital-heading">
+        <h2 id="digital-heading">Digital Submission</h2>
+        <ul>
+          <li>Submit files through the official registration form or designated email.</li>
+          <li>Mention the presenter's name and presentation category in each file name.</li>
+          <li>Examples: “Name_Paper.pdf” and “Name_Poster.pdf”.</li>
+          <li>Ensure all files are clear and open properly before submission.</li>
+        </ul>
+      </section>
+
+      <section class="info-section" aria-labelledby="accommodation-heading">
+        <h2 id="accommodation-heading">Accommodation</h2>
+        <ul>
+          <li>Accommodation can be arranged for outstation participants on prior request, subject to availability.</li>
+          <li>Mention your requirement during registration.</li>
+          <li>Last date to request accommodation: 07 February 2027.</li>
+          <li>Applicable charges will be informed separately.</li>
+        </ul>
+      </section>
+
+      <section class="info-section" aria-labelledby="includes-heading">
+        <h2 id="includes-heading">Registration Includes</h2>
+        <ul>
+          <li>Conference Participation</li>
+          <li>Welcome Refreshments</li>
+          <li>Lunch</li>
+          <li>High Tea</li>
+          <li>Interaction with Yoga Scholars, Researchers and Academicians</li>
+        </ul>
+      </section>
+
+      <section class="info-section" aria-labelledby="publication-heading">
+        <h2 id="publication-heading">Research Publication</h2>
+        <p>Selected papers and poster abstracts will be considered for publication in the Conference Proceedings after academic review and as per applicable publication norms.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Awards &amp; Certificates</h2>
+        <ul>
+          <li>Best Research Paper Presentation</li>
+          <li>Best Poster Presentation</li>
+          <li>Outstanding Research Contribution</li>
+        </ul>
+        <p>Certificates will be given to all registered Paper and Poster Presentation participants and other participants according to their category.</p>
+      </section>
+
+      <section class="info-section" aria-labelledby="instructions-heading">
+        <h2 id="instructions-heading">General Instructions</h2>
+        <ol>
+          <li>All submissions must be original work.</li>
+          <li>Plagiarism is not allowed.</li>
+          <li>The Review Committee has the right to accept or reject submissions.</li>
+          <li>The decision of the Review and Evaluation Committees will be final.</li>
+          <li>Participants must follow the conference schedule and guidelines.</li>
+        </ol>
+      </section>
+
+      <section class="info-section organisers" aria-labelledby="organisers-heading">
+        <h2 id="organisers-heading">Organised By</h2>
+        <p><strong>GLOBAL SCHOOL OF YOGA</strong><br />
+          <strong>UNIVERSAL YOGA CLUB</strong><br />
+          <strong>TAMILNADU YOGA STUDIOS OWNERS ASSOCIATION</strong></p>
+        <p>One State • One National Platform • One Vision for the Future of Yoga</p>
+      </section>
+
+      <!-- Middle Participant Login call-to-action -->
+      <section class="participant-panel" id="participant-login" aria-labelledby="participant-heading">
+        <h2 id="participant-heading">Participant Login</h2>
         <p>
-          Welcome, Scholars! The scholar login facility for the Tamil Nadu Yoga Summit
-          will be connected here. Please use the Scholar Login button when the portal is enabled.
+          Welcome, Participants! The Participant Login facility for the Tamil Nadu Yoga Summit
+          will be connected here. Please use the Participant Login button when the portal is enabled.
         </p>
-        <!-- Replace #scholar-login with the scholar portal URL when it is ready. -->
-        <a class="login-btn" href="#scholar-login">♙ Scholar Login</a>
+        <!-- Replace #participant-login with the participant portal URL when it is ready. -->
+        <a class="login-btn" href="#participant-login">♙ Participant Login</a>
       </section>
 
       <section class="contact" aria-label="Contact details">
         <h2>For Enquiries &amp; Assistance</h2>
         <p>
-          <a href="tel:+919677162587">96771 62587</a>
+          Divya: <a href="tel:+919677162587">96771 62587</a>
           &nbsp; / &nbsp;
-          <a href="tel:+919841725800">98417 25800</a>
+          Shalini: <a href="tel:+919841725800">98417 25800</a>
         </p>
       </section>
 
-      <!-- Bottom Scholar Login call-to-action -->
+      <!-- Bottom Participant Login call-to-action -->
       <section class="bottom-cta">
         <h2>Be a Part of the Yoga Summit</h2>
-        <a class="login-btn" href="#scholar-login">♙ Scholar Login</a>
+        <a class="login-btn" href="#participant-login">♙ Participant Login</a>
       </section>
     </div>
   </main>
@@ -367,6 +669,7 @@
   <footer>
     <strong>Global School of Yoga</strong><br />
     Tamil Nadu Yoga Summit 2027 · National Yoga Conference<br />
+    Traditional Wisdom • Scientific Research • Academic Excellence • Global Well-being<br />
     Paper &amp; Poster Presentation · 28 February 2027
   </footer>
 </body>
