@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#31005f">
-<title>Tamil Nadu Yoga Summit 2027 | Participant | Reviewer | Admin - DASHBOARD</title>
+<title>Tamil Nadu Yoga Summit 2027 | Portal</title>
 <style>
 :root{--p:#31005f;--p2:#6c16a6;--dark:#19002f;--gold:#ffd34e;--ink:#24103b;--muted:#71627f;--line:#e4d7f0;--soft:#f8f1ff}
 *{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.5 Arial,sans-serif}
@@ -32,13 +32,22 @@
 @media(max-width:620px){.wrap{padding:8px}.hero{padding:20px 16px}.body{padding:13px}.section{padding:13px}.grid,.event-strip,.identity-grid{grid-template-columns:1fr}.price{font-size:14px}}
 </style></head>
 <body><main class="wrap"><div class="card">
-<header class="hero"><div class="brand">GLOBAL SCHOOL OF YOGA</div><h1>Tamil Nadu Yoga Summit – 2027</h1><p>Participant | Reviewer | Admin - DASHBOARD</p>
+<header class="hero"><div class="brand">GLOBAL SCHOOL OF YOGA</div><h1>Tamil Nadu Yoga Summit – 2027</h1><p>Participant Registration</p>
 <div class="event-strip">
-<div><b>Event Date & Time</b><br>Sun, 28 February 2027 - 10:00 AM - 05:00 PM<br><br><b>Venue</b><br>Vethathiri Maharishi College of Yoga, 26, Second Seaward Road, Valmiki Nagar, Thiruvanmiyur, Chennai – 600041, Tamil Nadu.</div>
+<div><b>Event Date</b><br>28 February 2027<br><br><b>Venue</b><br>Vethathiri Maharishi College of Yoga, 26, Second Seaward Road, Valmiki Nagar, Thiruvanmiyur, Chennai – 600041, Tamil Nadu.</div>
 <div><b>Contact Details</b><br>Divya: 96771 62587<br>Shalini: 98417 25800</div>
 </div></header>
 <div class="body"><div id="status" class="status"></div><div id="loading" class="authbox">Checking your login and loading participant details…</div>
 <div id="app" class="hidden">
+<section id="rolePanel" class="section hidden">
+  <h2 id="roleHeading">Summit Dashboard</h2>
+  <p id="roleWelcome" class="hint"></p>
+  <div class="identity"><strong>Signed in as:</strong> <span id="roleName"></span><br><strong>Participant ID:</strong> <span id="roleParticipantId"></span><br><strong>Access:</strong> <span id="roleLabel" class="pill"></span></div>
+  <p id="roleMessage" class="hint"></p>
+  <div id="adminPlaceholder" class="hidden"><h3>Admin Dashboard</h3><p>Admin access has been recognised. Reviewer management, submission assignments, review monitoring and final decisions will be added in the next development phase.</p></div>
+  <div id="reviewerPlaceholder" class="hidden"><h3>Reviewer Dashboard</h3><p>Reviewer access has been recognised. Assigned submissions, confidential review forms and review history will be added in the next development phase.</p></div>
+</section>
+<section id="participantRegistration">
 <section class="section"><h2>1. Participant details</h2><p class="hint">Your identity details are retrieved from your existing GSY participant profile.</p>
 <div class="identity"><div><strong id="pName">—</strong> · <span id="pId">—</span></div><div id="pEmail" class="small"></div>
 <div style="margin-top:7px"><span id="agePill" class="pill">Age category</span> <span id="ageText" class="small"></span></div>
@@ -56,6 +65,7 @@
 <p class="hint" style="margin-top:10px">Please review your category before proceeding. Category changes after payment require administrative assistance.</p></section>
 <button id="submitBtn" class="btn" type="button" disabled>Proceed to Registration</button>
 <p class="small" style="text-align:center;margin-top:9px">Your registration will be submitted using your authenticated GSY account.</p>
+</section>
 </div></div><footer class="footer">Global School of Yoga · Tamil Nadu Yoga Summit 2027</footer></div></main>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
@@ -65,10 +75,62 @@ const firebaseConfig={apiKey:'AIzaSyCHak_GwY6N5ZF4Aph-6ZJiDNepmeVhNH0',authDomai
 const auth=getAuth(initializeApp(firebaseConfig));
 let currentUser=null,participantProfile=null;const $=id=>document.getElementById(id);
 function showStatus(message,type='info'){const el=$('status');el.textContent=message;el.className='status show '+type}
-function dateOnly(v){if(!v)return '';const m=String(v).match(/(\\d{4})-(\\d{2})-(\\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;const d=new Date(v);return isNaN(d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateOnly(v){if(!v)return '';const m=String(v).match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;const d=new Date(v);return isNaN(d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function calculateAge(dob){const [y,m,d]=dob.split('-').map(Number);const ref=new Date(2027,1,28);let a=2027-y;if(2<m||(2===m&&28<d))a--;return a}
 async function api(payload){const r=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});const t=await r.text();try{return JSON.parse(t)}catch(_){throw new Error('The Apps Script returned an unreadable response.')}}
-async function loadProfile(user){const token=await user.getIdToken(true);const data=await api({action:'getAuthenticatedParticipantProfile',idToken:token});if(!data.success)throw new Error(data.message||'Could not load participant profile.');participantProfile=data;currentUser=user;const dob=dateOnly(data.dateOfBirth);if(!dob)throw new Error('Date of birth is missing in MASTER_PARTICIPANTS. Please ask GSY staff to update it.');const age=calculateAge(dob);$('pName').textContent=data.fullName||'Participant';$('pId').textContent=data.participantId||'';$('pEmail').textContent=data.loginEmail||data.email||'';$('dobText').textContent=dob;$('genderText').textContent=data.gender||'—';$('mobileText').textContent=data.mobileNumber||'—';$('cityStateText').textContent=[data.city,data.state].filter(Boolean).join(', ')||'—';$('agePill').textContent=age<12?'Sub-Junior':age<=17?'Junior':'Senior';$('ageText').textContent=`Age ${age} on 28 February 2027`;$('loading').classList.add('hidden');$('app').classList.remove('hidden')}
+async function loadProfile(user){
+  const token=await user.getIdToken(true);
+  const data=await api({action:'getAuthenticatedParticipantProfile',idToken:token});
+  if(!data.success)throw new Error(data.message||'Could not load participant profile.');
+  participantProfile=data;currentUser=user;
+
+  // Role lookup is performed by Apps Script using the verified Firebase token.
+  const access=await api({action:'getTNYSUserAccess',idToken:token});
+  if(!access.success)throw new Error(access.message||'Could not verify your TNYS role. Please contact the Summit administrator.');
+  if(String(access.participantId||'').trim()!==String(data.participantId||'').trim()){
+    throw new Error('The participant identity returned by the profile and role services did not match. Please sign in again.');
+  }
+
+  const roles=Array.isArray(access.roles)?access.roles.map(x=>String(x).trim().toUpperCase()):[];
+  const isAdmin=access.isAdmin===true||roles.includes('ADMIN');
+  const isReviewer=access.isReviewer===true||roles.includes('REVIEWER');
+  const isParticipant=access.isParticipant===true;
+  const name=data.fullName||access.fullName||'Participant';
+
+  $('loading').classList.add('hidden');
+  $('app').classList.remove('hidden');
+
+  // Admin takes precedence if an account has both ADMIN and REVIEWER roles.
+  if(isAdmin||isReviewer){
+    $('participantRegistration').classList.add('hidden');
+    $('rolePanel').classList.remove('hidden');
+    $('roleName').textContent=name;
+    $('roleParticipantId').textContent=data.participantId||'';
+    if(isAdmin){
+      $('roleHeading').textContent='Tamil Nadu Yoga Summit 2027';
+      $('roleWelcome').textContent='Welcome to the Summit administration area.';
+      $('roleLabel').textContent='ADMIN';
+      $('adminPlaceholder').classList.remove('hidden');
+    }else{
+      $('roleHeading').textContent='Tamil Nadu Yoga Summit 2027';
+      $('roleWelcome').textContent='Welcome to the Summit reviewer area.';
+      $('roleLabel').textContent='REVIEWER';
+      $('reviewerPlaceholder').classList.remove('hidden');
+    }
+    $('roleMessage').textContent='Your role has been verified by the server. Dashboard features are being implemented in stages.';
+    return;
+  }
+
+  if(!isParticipant)throw new Error('Your account does not have participant access. Please contact the Summit administrator.');
+  const dob=dateOnly(data.dateOfBirth);
+  if(!dob)throw new Error('Date of birth is missing in MASTER_PARTICIPANTS. Please ask GSY staff to update it.');
+  const age=calculateAge(dob);
+  $('pName').textContent=name;$('pId').textContent=data.participantId||'';$('pEmail').textContent=data.loginEmail||data.email||'';
+  $('dobText').textContent=dob;$('genderText').textContent=data.gender||'—';$('mobileText').textContent=data.mobileNumber||'—';
+  $('cityStateText').textContent=[data.city,data.state].filter(Boolean).join(', ')||'—';
+  $('agePill').textContent=age<12?'Sub-Junior':age<=17?'Junior':'Senior';
+  $('ageText').textContent=`Age ${age} on 28 February 2027`;
+}
 function selectedCategory(){return document.querySelector('input[name="category"]:checked')}
 function validateForm(){$('submitBtn').disabled=!( $('qualification').value.trim()&&$('institution').value.trim()&&$('designation').value.trim()&&selectedCategory())}
 document.querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener('change',()=>{$('feeAmount').textContent='₹'+Number(selectedCategory().dataset.fee).toLocaleString('en-IN');validateForm()}));
