@@ -123,7 +123,7 @@
       text-transform: uppercase;
     }
     .banner-frame {
-      width: min(720px, 100%);
+      width: min(560px, 100%);
       margin: auto;
       padding: 9px;
       border-radius: 22px;
@@ -136,6 +136,33 @@
       height: auto;
       border-radius: 15px;
       background: #4b0875;
+    }
+    .banner-language-switch {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 16px;
+      flex-wrap: wrap;
+    }
+    .banner-language-switch button {
+      border: 1px solid #ffe78c;
+      border-radius: 999px;
+      padding: 11px 22px;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font: 700 14px/1.2 Arial, sans-serif;
+      cursor: pointer;
+    }
+    .banner-language-switch button[aria-pressed="true"] {
+      background: linear-gradient(135deg, #ffe77b, #f5a900);
+      color: #421044;
+      border-color: #ffe78c;
+    }
+    .banner-frame[hidden] { display: none; }
+    .banner-language-note {
+      margin: 12px auto 0;
+      color: #f8eaff;
+      font: 13px/1.5 Arial, sans-serif;
     }
     .hero-caption {
       max-width: 850px;
@@ -386,10 +413,17 @@
     <section class="hero">
       <div class="hero-inner">
         <p class="eyebrow">Global School of Yoga proudly presents</p>
-        <div class="banner-frame">
-          <!-- Keep banner.webp in the same folder as this HTML file. -->
-          <img src="banner.jpg" alt="Tamil Nadu Yoga Summit 2027 – National Yoga Conference, Paper and Poster Presentation, 28 February 2027" />
+        <div class="banner-language-switch" role="group" aria-label="Choose banner language">
+          <button type="button" id="bannerEnglishBtn" aria-pressed="true" onclick="showSummitBanner('english')">English</button>
+          <button type="button" id="bannerTamilBtn" aria-pressed="false" onclick="showSummitBanner('tamil')">தமிழ்</button>
         </div>
+        <div class="banner-frame" id="englishBanner">
+          <img src="tnys2027/banner_english.jpg" alt="1st Tamilnadu Yoga Summit 2027 – English event banner, 28 February 2027, Chennai" />
+        </div>
+        <div class="banner-frame" id="tamilBanner" hidden>
+          <img src="banner_tamil.jpg" alt="முதல் தமிழ்நாடு யோகா உச்சி மாநாடு 2027 – தமிழ் நிகழ்ச்சி பதாகை, 28 பிப்ரவரி 2027, சென்னை" />
+        </div>
+        <p class="banner-language-note">View the official summit announcement in English or Tamil.</p>
         <p class="hero-caption">
           A gathering to celebrate the knowledge and practice of Yoga through the
           <strong>Tamil Nadu Yoga Summit 2027 – National Yoga Conference</strong>.<br />
@@ -652,9 +686,10 @@
       <section class="contact" aria-label="Contact details">
         <h2>For Enquiries &amp; Assistance</h2>
         <p>
-          Divya: <a href="tel:+919677162587">96771 62587</a>
-          &nbsp; / &nbsp;
-          Shalini: <a href="tel:+919841725800">98417 25800</a>
+          English – Divya: <a href="tel:+919677162587">96771 62587</a><br />
+          Tamil – Shalini: <a href="tel:+919841725800">98417 25800</a><br />
+          Hindi – Sudhashini: <a href="tel:+918248579145">82485 79145</a><br />
+          Telugu – <a href="tel:+919677162580">96771 62580</a>
         </p>
       </section>
 
@@ -672,5 +707,15 @@
     Traditional Wisdom • Scientific Research • Academic Excellence • Global Well-being<br />
     Paper &amp; Poster Presentation · 28 February 2027
   </footer>
+
+  <script>
+    function showSummitBanner(language) {
+      const english = language === 'english';
+      document.getElementById('englishBanner').hidden = !english;
+      document.getElementById('tamilBanner').hidden = english;
+      document.getElementById('bannerEnglishBtn').setAttribute('aria-pressed', String(english));
+      document.getElementById('bannerTamilBtn').setAttribute('aria-pressed', String(!english));
+    }
+  </script>
 </body>
 </html>
