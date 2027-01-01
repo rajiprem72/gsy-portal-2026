@@ -396,6 +396,87 @@
       .fee-table th, .fee-table td { padding: 10px 8px; font-size: 13px; }
     }
 
+    /* Official conference brochure */
+.brochure-viewer {
+  width: 100%;
+  height: 750px;
+  border: 1px solid #e5cf98;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.brochure-actions {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.brochure-actions a {
+  display: inline-block;
+  padding: 13px 24px;
+  margin: 5px;
+  border-radius: 30px;
+  background: #5b0b75;
+  color: white;
+  text-decoration: none;
+  font: 700 14px Arial, sans-serif;
+}
+
+.brochure-actions a:hover {
+  background: #31005f;
+}
+
+@media (max-width: 760px) {
+  .brochure-viewer {
+    height: 550px;
+  }
+}
+
+/* Bilingual announcement */
+.bilingual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.language-card {
+  padding: 22px;
+  border: 1px solid #e8d39e;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fffdf7, #fff5df);
+}
+
+.language-card h3 {
+  margin: 0 0 16px;
+  color: #76145f;
+  font-size: 21px;
+}
+
+.language-card p,
+.language-card li {
+  color: #382344;
+  font: 15px/1.75 Arial, sans-serif;
+}
+
+.language-card ul {
+  padding-left: 22px;
+}
+
+.language-card li {
+  margin-bottom: 7px;
+}
+
+.language-card .language-highlight {
+  color: #76145f;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .bilingual-grid {
+    grid-template-columns: 1fr;
+  }
+}    
+    
   </style>
 </head>
 <body>
@@ -460,6 +541,238 @@
         </div>
       </section>
 
+
+<!-- =========================================
+     BILINGUAL SUMMIT ANNOUNCEMENT
+========================================= -->
+
+<section class="info-section" aria-labelledby="announcement-heading">
+
+  <h2 id="announcement-heading">
+    Call for Research Papers &amp; Posters
+  </h2>
+
+  <p class="subline" style="text-align:center;">
+    First Time in Tamil Nadu!
+  </p>
+
+  <div class="bilingual-grid">
+
+    <!-- ENGLISH CONTENT -->
+    <article class="language-card" lang="en">
+
+      <h3>🇬🇧 English</h3>
+
+      <h3>1st Tamilnadu Yoga Summit – 2027</h3>
+
+      <p class="language-highlight">
+        NATIONAL YOGA CONFERENCE
+      </p>
+
+      <p>
+        Traditional Wisdom • Scientific Research •
+        Academic Excellence • Global Well-being
+      </p>
+
+      <p>
+        An excellent opportunity for Yoga Professionals,
+        Researchers, Academicians, Students and Yoga
+        Enthusiasts to present their research, share
+        traditional knowledge and contribute to the
+        growth of Yoga.
+      </p>
+
+      <p>
+        <strong>Date:</strong> Sunday, 28 February 2027<br>
+        <strong>Time:</strong> 10:00 AM – 5:00 PM
+      </p>
+
+      <p>
+        <strong>Venue:</strong><br>
+        Vethathri Maharishi College of Yoga,
+        26, Second Seaward Road, Valmiki Nagar,
+        Thiruvalluvar Nagar, Thiruvanmiyur,
+        Chennai – 600041, Tamil Nadu.
+      </p>
+
+      <p class="language-highlight">IMPORTANT DATES</p>
+
+      <ul>
+        <li>Last date for paper and poster submission:
+          <strong>31 January 2027</strong>
+        </li>
+        <li>Last date for registration:
+          <strong>7 February 2027</strong>
+        </li>
+      </ul>
+
+      <p class="language-highlight">ORGANISED BY</p>
+
+      <p>
+        <strong>GLOBAL SCHOOL OF YOGA</strong>
+      </p>
+
+      <p>In association with:</p>
+
+      <ul>
+        <li>Universal Yoga Club</li>
+        <li>Tamilnadu Yoga Studios Owners Association</li>
+        <li>Associate Centre of Indian Yoga Association</li>
+      </ul>
+
+      <p>
+        In association with Tamilnadu State Chapter,
+        Indian Yoga Association.
+      </p>
+
+      <p class="language-highlight">FOR ENQUIRIES</p>
+
+      <ul>
+        <li>English – Divya: 96771 62587</li>
+        <li>Tamil – Shalini: 98417 25800</li>
+        <li>Hindi – Sudhashini: 82485 79145</li>
+        <li>Telugu – Latha: 96771 62580</li>
+      </ul>
+
+      <p>
+        Let's bring Traditional Yoga, Scientific Research
+        and Academic Excellence together on one platform.
+      </p>
+
+    </article>
+
+
+    <!-- TAMIL CONTENT -->
+    <article class="language-card" lang="ta">
+
+      <h3>🇮🇳 தமிழ்</h3>
+
+      <h3>முதல் தமிழ்நாடு யோகா உச்சி மாநாடு – 2027</h3>
+
+      <p class="language-highlight">
+        தேசிய யோகா மாநாடு
+      </p>
+
+      <p>
+        பாரம்பரிய ஞானம் • அறிவியல் ஆராய்ச்சி •
+        கல்விசார் சிறப்பு • உலக நலன்
+      </p>
+
+      <p>
+        யோகா ஆசிரியர்கள், ஆராய்ச்சியாளர்கள்,
+        கல்வியாளர்கள், மாணவர்கள் மற்றும் யோகா
+        ஆர்வலர்கள் அனைவருக்கும் ஓர் அரிய வாய்ப்பு!
+        உங்களது ஆய்வுகள், அனுபவங்கள் மற்றும்
+        பாரம்பரிய யோக அறிவைப் பகிர்ந்து கொள்ளுங்கள்.
+      </p>
+
+      <p>
+        <strong>நாள்:</strong> ஞாயிற்றுக்கிழமை,
+        28 பிப்ரவரி 2027<br>
+        <strong>நேரம்:</strong> காலை 10.00 மணி –
+        மாலை 5.00 மணி
+      </p>
+
+      <p>
+        <strong>இடம்:</strong><br>
+        வேதாத்திரி மகரிஷி யோகக் கல்லூரி,
+        26, இரண்டாவது கடல்வழி சாலை, வால்மீகி நகர்,
+        திருவள்ளுவர் நகர், திருவான்மியூர்,
+        சென்னை – 600041, தமிழ்நாடு.
+      </p>
+
+      <p class="language-highlight">முக்கிய தேதிகள்</p>
+
+      <ul>
+        <li>
+          ஆய்வுக் கட்டுரைகள் மற்றும் போஸ்டர்கள்
+          சமர்ப்பிக்க கடைசி நாள்:
+          <strong>31 ஜனவரி 2027</strong>
+        </li>
+        <li>
+          பதிவு செய்ய கடைசி நாள்:
+          <strong>7 பிப்ரவரி 2027</strong>
+        </li>
+      </ul>
+
+      <p class="language-highlight">நடத்துபவர்கள்</p>
+
+      <p><strong>உலக யோகா பாடசாலை</strong></p>
+
+      <p>இணைந்து நடத்துபவர்கள்:</p>
+
+      <ul>
+        <li>யுனிவர்சல் யோகா கிளப்</li>
+        <li>தமிழ்நாடு யோகா ஸ்டுடியோ உரிமையாளர்கள் சங்கம்</li>
+        <li>இந்திய யோகா சங்கத்தின் அங்கீகரிக்கப்பட்ட மையம்</li>
+      </ul>
+
+      <p>
+        தமிழ்நாடு மாநிலப் பிரிவு,
+        இந்திய யோகா சங்கத்துடன் இணைந்து.
+      </p>
+
+      <p class="language-highlight">தொடர்புக்கு</p>
+
+      <ul>
+        <li>ஆங்கிலம் – திவ்யா: 96771 62587</li>
+        <li>தமிழ் – ஷாலினி: 98417 25800</li>
+        <li>இந்தி – சுதாஷினி: 82485 79145</li>
+        <li>தெலுங்கு – லதா: 96771 62580</li>
+      </ul>
+
+      <p>
+        பாரம்பரிய யோகமும் அறிவியல் ஆராய்ச்சியும்
+        ஒன்றிணையும் கல்வித் தளம்!
+      </p>
+
+    </article>
+
+  </div>
+</section>
+
+
+<!-- =========================================
+     OFFICIAL SUMMIT BROCHURE PDF
+========================================= -->
+
+<section class="info-section" aria-labelledby="brochure-heading">
+
+  <h2 id="brochure-heading">
+    Official Tamil Nadu Yoga Summit 2027 Brochure
+  </h2>
+
+  <p style="text-align:center;">
+    Read the complete conference brochure, including
+    research themes, presentation guidelines,
+    organising committee and registration information.
+  </p>
+
+  <iframe
+    class="brochure-viewer"
+    src="Tamilnadu-Yoga-Summit-2027-Revised.pdf"
+    title="Tamil Nadu Yoga Summit 2027 Official Brochure"
+    loading="lazy">
+  </iframe>
+
+  <div class="brochure-actions">
+
+    <a
+      href="Tamilnadu-Yoga-Summit-2027-Revised.pdf"
+      target="_blank"
+      rel="noopener">
+      📖 Open Full Brochure
+    </a>
+
+    <a
+      href="Tamilnadu-Yoga-Summit-2027-Revised.pdf"
+      download>
+      ⬇ Download Brochure
+    </a>
+
+  </div>
+
+</section>
 
       <section class="info-section" aria-labelledby="fees-heading">
         <h2 id="fees-heading">Registration Categories &amp; Fees</h2>
