@@ -77,7 +77,68 @@ let currentUser=null,participantProfile=null;const $=id=>document.getElementById
 function showStatus(message,type='info'){const el=$('status');el.textContent=message;el.className='status show '+type}
 function dateOnly(v){if(!v)return '';const m=String(v).match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;const d=new Date(v);return isNaN(d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function calculateAge(dob){const [y,m,d]=dob.split('-').map(Number);const ref=new Date(2027,1,28);let a=2027-y;if(2<m||(2===m&&28<d))a--;return a}
-async function api(payload){const r=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});const t=await r.text();try{return JSON.parse(t)}catch(_){throw new Error('The Apps Script returned an unreadable response.')}}
+
+
+async function api(payload) {
+
+  console.log('TNYS API REQUEST:', {
+    action: payload.action,
+    participantCategory: payload.participantCategory || ''
+  });
+
+  try {
+
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+
+    console.log('TNYS API HTTP STATUS:', response.status);
+    console.log('TNYS API FINAL URL:', response.url);
+
+    const responseText = await response.text();
+
+    console.log('TNYS API RAW RESPONSE:', responseText);
+
+    if (!response.ok) {
+      throw new Error(
+        'Apps Script HTTP error: ' + response.status
+      );
+    }
+
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch (parseError) {
+
+      throw new Error(
+        'Apps Script returned non-JSON content. ' +
+        'HTTP Status: ' + response.status +
+        '. Response: ' + responseText.substring(0, 500)
+      );
+
+    }
+
+    console.log('TNYS API PARSED RESPONSE:', result);
+
+    return result;
+
+  } catch (error) {
+
+    console.error('TNYS API COMMUNICATION ERROR:', error);
+
+    throw error;
+
+  }
+}
+
+
+
 async function loadProfile(user){
   const token=await user.getIdToken(true);
   const data=await api({action:'getAuthenticatedParticipantProfile',idToken:token});
@@ -135,6 +196,81 @@ function selectedCategory(){return document.querySelector('input[name="category"
 function validateForm(){$('submitBtn').disabled=!( $('qualification').value.trim()&&$('institution').value.trim()&&$('designation').value.trim()&&selectedCategory())}
 document.querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener('change',()=>{$('feeAmount').textContent='₹'+Number(selectedCategory().dataset.fee).toLocaleString('en-IN');validateForm()}));
 ['qualification','institution','designation'].forEach(id=>{ $(id).addEventListener('input',validateForm);$(id).addEventListener('change',validateForm)});
-$('submitBtn').addEventListener('click',async()=>{if(!currentUser||!participantProfile)return;const category=selectedCategory();if(!category)return;const payload={action:'createTNYSRegistrationAndPaymentLink',idToken:await currentUser.getIdToken(true),educationalQualification:$('qualification').value,institutionOrganisation:$('institution').value.trim(),designation:$('designation').value.trim(),participantCategory:category.value};$('submitBtn').disabled=true;$('submitBtn').textContent='Submitting…';try{const result=await api(payload);if(!result.success)throw new Error(result.message||'Registration could not be created.');if(result.paymentUrl){window.location.href=result.paymentUrl;return}showStatus(result.message||'Registration details submitted.','success')}catch(e){showStatus(e.message,'error')}finally{$('submitBtn').textContent='Proceed to Registration';validateForm()}});
+
+
+
+$('submitBtn').addEventListener('click', async () => {
+
+  if (!currentUser || !participantProfile) {
+    showStatus('Please sign in again.', 'error');
+    return;
+  }
+
+  const category = selectedCategory();
+
+  if (!category) {
+    showStatus('Please select a participation category.', 'error');
+    return;
+  }
+
+  $('submitBtn').disabled = true;
+  $('submitBtn').textContent = 'Submitting...';
+
+  try {
+
+    const idToken = await currentUser.getIdToken(true);
+
+    const payload = {
+      action: 'createTNYSRegistrationAndPaymentLink',
+      idToken: idToken,
+      educationalQualification: $('qualification').value,
+      institutionOrganisation: $('institution').value.trim(),
+      designation: $('designation').value.trim(),
+      participantCategory: category.value
+    };
+
+    console.log('TNYS REGISTRATION SUBMISSION STARTED');
+
+    const result = await api(payload);
+
+    if (!result.success) {
+      throw new Error(
+        result.error ||
+        result.message ||
+        'Registration could not be created.'
+      );
+    }
+
+    if (result.paymentUrl) {
+      console.log('TNYS PAYMENT LINK RECEIVED');
+      window.location.href = result.paymentUrl;
+      return;
+    }
+
+    showStatus(
+      result.message || 'Registration submitted.',
+      'success'
+    );
+
+  } catch (error) {
+
+    console.error('TNYS REGISTRATION ERROR:', error);
+
+    showStatus(
+      'Registration error: ' + error.message,
+      'error'
+    );
+
+  } finally {
+
+    $('submitBtn').textContent = 'Proceed to Registration';
+    validateForm();
+
+  }
+
+});
+
+
+
 onAuthStateChanged(auth,async user=>{if(!user){$('loading').innerHTML='Please sign in to continue. <a href="login.html">Go to Login</a>';return}try{await loadProfile(user)}catch(e){$('loading').textContent=e.message;showStatus(e.message,'error')}});
 </script></body></html>
