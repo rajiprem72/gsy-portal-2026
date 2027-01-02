@@ -25,7 +25,11 @@
 .category input{width:19px;height:19px;margin:3px 0 0;accent-color:var(--p2)}.category-main{flex:1}
 .category-name{font-weight:bold}.category-desc{font-size:13px;color:var(--muted)}.price{font-weight:800;color:#4b087d;white-space:nowrap}
 .fee-summary{background:#fff8e5;border:1px solid #e5c35c;border-radius:11px;padding:13px;margin-top:12px;display:flex;justify-content:space-between;gap:12px}
-.fee-summary strong{color:#503b08}.btn{width:100%;border:0;border-radius:10px;background:linear-gradient(110deg,var(--p),var(--p2));color:white;font-size:16px;font-weight:bold;padding:14px;cursor:pointer;margin-top:12px}
+.fee-summary strong{color:#503b08}
+.topic-list{padding-left:24px;margin:12px 0 0}
+.topic-list li{padding:7px 5px;margin-bottom:5px;border-bottom:1px solid var(--line);font-size:14px}
+.topic-list li:last-child{border-bottom:none}
+.btn{width:100%;border:0;border-radius:10px;background:linear-gradient(110deg,var(--p),var(--p2));color:white;font-size:16px;font-weight:bold;padding:14px;cursor:pointer;margin-top:12px}
 .btn:disabled{opacity:.55;cursor:not-allowed}.status{display:none;padding:12px;border-radius:9px;margin:0 0 14px;font-size:14px;white-space:pre-wrap}
 .status.show{display:block}.status.info{background:#f0eaff;color:#4b087d}.status.success{background:#edf8ef;color:#1e5a2a}.status.error{background:#fff0f0;color:#a52a2a}
 .authbox{text-align:center;padding:28px 10px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:16px}.hidden{display:none!important}
@@ -63,7 +67,25 @@
 <label class="category"><input type="radio" name="category" value="Visitor" data-fee="499"><span class="category-main"><span class="category-name">Visitor</span><br><span class="category-desc">For participants attending the Summit as visitors.</span></span><span class="price">₹499</span></label>
 </div><div class="fee-summary"><strong>Registration fee</strong><strong id="feeAmount">Select a category</strong></div>
 <p class="hint" style="margin-top:10px">Please review your category before proceeding. Category changes after payment require administrative assistance.</p></section>
-<button id="submitBtn" class="btn" type="button" disabled>Proceed to Registration</button>
+<section id="topicsSection" class="section hidden">
+<h2>4. Paper &amp; Poster Presentation Topics</h2>
+<p class="hint">Tamil Nadu Yoga Summit – National Yoga Conference 2027</p>
+<ol class="topic-list">
+<li>Role of Yoga in Improving Physical Fitness and Flexibility</li>
+<li>Yogic Diet and Its Impact on Physical and Mental Health</li>
+<li>Role of Yoga in the Prevention and Management of Lifestyle-Related Disorders</li>
+<li>Relevance of Patanjali’s Yoga Sutras in Contemporary Society</li>
+<li>Yoga in Education: Enhancing Learning, Attention and Academic Well-being</li>
+<li>Pranayama and Meditation for Stress Regulation and Mindfulness</li>
+<li>Integrating Yoga and Naturopathy into Community and Preventive Healthcare</li>
+<li>Yoga and Thirumandiram: Ancient Wisdom for Modern Living</li>
+<li>Evidence-Based Approaches to Yoga Therapy</li>
+<li>Yoga for Sports Performance and Injury Prevention</li>
+<li>Artificial Intelligence and Emerging Technologies in Yoga Education and Practice</li>
+<li>Scientific Evidence of Yogic Relaxation Techniques</li>
+</ol>
+</section>
+<button id="submitBtn" class="btn" type="button">Proceed to Registration</button>
 <p class="small" style="text-align:center;margin-top:9px">Your registration will be submitted using your authenticated GSY account.</p>
 </section>
 </div></div><footer class="footer">Global School of Yoga · Tamil Nadu Yoga Summit 2027</footer></div></main>
@@ -193,8 +215,24 @@ async function loadProfile(user){
   $('ageText').textContent=`Age ${age} on 28 February 2027`;
 }
 function selectedCategory(){return document.querySelector('input[name="category"]:checked')}
-function validateForm(){$('submitBtn').disabled=!( $('qualification').value.trim()&&$('institution').value.trim()&&$('designation').value.trim()&&selectedCategory())}
-document.querySelectorAll('input[name="category"]').forEach(r=>r.addEventListener('change',()=>{$('feeAmount').textContent='₹'+Number(selectedCategory().dataset.fee).toLocaleString('en-IN');validateForm()}));
+function validateForm(){
+  // Keep the button available so missing required fields can be explained.
+  $('submitBtn').disabled = false;
+}
+document.querySelectorAll('input[name="category"]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    const category=selectedCategory();
+    if(category){
+      $('feeAmount').textContent='₹'+Number(category.dataset.fee).toLocaleString('en-IN');
+      if(category.value==='Paper Presentation'||category.value==='Poster Presentation'){
+        $('topicsSection').classList.remove('hidden');
+      }else{
+        $('topicsSection').classList.add('hidden');
+      }
+    }
+    validateForm();
+  });
+});
 ['qualification','institution','designation'].forEach(id=>{ $(id).addEventListener('input',validateForm);$(id).addEventListener('change',validateForm)});
 
 
@@ -206,10 +244,27 @@ $('submitBtn').addEventListener('click', async () => {
     return;
   }
 
-  const category = selectedCategory();
+  if (!$('qualification').value.trim()) {
+    showStatus('Please select your Educational Qualification before proceeding.', 'error');
+    $('qualification').focus();
+    return;
+  }
 
+  if (!$('designation').value.trim()) {
+    showStatus('Please enter your Designation before proceeding.', 'error');
+    $('designation').focus();
+    return;
+  }
+
+  if (!$('institution').value.trim()) {
+    showStatus('Please enter your Institution / Organisation before proceeding.', 'error');
+    $('institution').focus();
+    return;
+  }
+
+  const category = selectedCategory();
   if (!category) {
-    showStatus('Please select a participation category.', 'error');
+    showStatus('Please select your participation category before proceeding.', 'error');
     return;
   }
 
@@ -217,9 +272,7 @@ $('submitBtn').addEventListener('click', async () => {
   $('submitBtn').textContent = 'Submitting...';
 
   try {
-
     const idToken = await currentUser.getIdToken(true);
-
     const payload = {
       action: 'createTNYSRegistrationAndPaymentLink',
       idToken: idToken,
@@ -230,15 +283,10 @@ $('submitBtn').addEventListener('click', async () => {
     };
 
     console.log('TNYS REGISTRATION SUBMISSION STARTED');
-
     const result = await api(payload);
 
     if (!result.success) {
-      throw new Error(
-        result.error ||
-        result.message ||
-        'Registration could not be created.'
-      );
+      throw new Error(result.error || result.message || 'Registration could not be created.');
     }
 
     if (result.paymentUrl) {
@@ -247,29 +295,18 @@ $('submitBtn').addEventListener('click', async () => {
       return;
     }
 
-    showStatus(
-      result.message || 'Registration submitted.',
-      'success'
-    );
+    showStatus(result.message || 'Registration submitted.', 'success');
 
   } catch (error) {
-
     console.error('TNYS REGISTRATION ERROR:', error);
-
-    showStatus(
-      'Registration error: ' + error.message,
-      'error'
-    );
+    showStatus('Registration error: ' + error.message, 'error');
 
   } finally {
-
     $('submitBtn').textContent = 'Proceed to Registration';
     validateForm();
-
   }
 
 });
-
 
 
 onAuthStateChanged(auth,async user=>{if(!user){$('loading').innerHTML='Please sign in to continue. <a href="login.html">Go to Login</a>';return}try{await loadProfile(user)}catch(e){$('loading').textContent=e.message;showStatus(e.message,'error')}});
